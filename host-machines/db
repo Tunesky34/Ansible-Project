@@ -1,0 +1,7 @@
+Vagrant.configure("2") do |config|
+  config.vm.define "db" do |db|
+    db.vm.box = "ubuntu/jammy64"
+    
+    # Forward guest port 80 to a free host port
+    db.vm.network :forwarded_port, guest: 80, host: 8084
+  end
